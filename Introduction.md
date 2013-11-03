@@ -6,7 +6,7 @@ Prime programs are written as a set of facts, each fact being a simple list of w
 
 That was easy. Does it strike you that that is a perfectly acceptable Prime program? Okay, maybe not so useful yet, but lets add a bit more.
 
-    _ is mortal :- _ is a man.
+    x' is mortal : x' is a man.
 
 Now this is a more interesting fact, because it doesn't just specify a static thing but relates two other facts together. It says that, if someone is a man, then they are also mortal. Guess what? We already told our program that Socrates is a man. So given our *rule*, it would not be unreasonable to expect it to infer the mortality of Socrates. Let's ask:
 
@@ -23,23 +23,23 @@ If you know Prolog, you know the above code is the same as the classic Prolog ex
     => P = socrates
     => yes
 
-The differences between Prime and Prolog here a faitly obvious. Prime's syntax is much less structured. It doesn't require all the parenthesis, commas, colons, etc.
+The differences between Prime and Prolog here a fairly obvious. Prime's syntax is less structured. It doesn't require all the parenthesis and commas between parameters. Technically speaking, Prolog is a *predicate* based language. Prime on the other hand has no special words, all atoms are equally significant.
 
 Now let's take it up notch.
 
-```
-    Tom likes Mary.
-    Tom likes trains.
-    Peter likes fast-cars.
+```text
+  Tom likes Mary.
+  Tom likes trains.
+  Peter likes fast-cars.
 
-    person1' likes person2' :-
-      person1' has hobby hobby',
-      person2' has hobby hobby'.
+  p1' likes p2' :
+      p1' has hobby h',
+      p2' has hobby h'.
 
-    John has hobby trainspotting.
-    Tim has hobby sailing.
-    Helen has hobby trainspotting.
-    Simon has hobby sailing.
+  John has hobby trainspotting.
+  Tim has hobby sailing.
+  Helen has hobby trainspotting.
+  Simon has hobby sailing.
 ```
 
 Notice what we have done here. Instead of using the underscore `_`, we have used named *variable slots*, these are similar to variables of other programming language. To designate a variable slot we simply append the name with an a prime mark, i.e. an apostrophe since our keyboards don't have a *real* prime mark. Using named variables we can make rules with much more complex relationships. The `_` is generally reserved for slots that don't matter --they can be anything and what they are has no baring to what we are saying.
@@ -91,6 +91,8 @@ Not only does this allow us to use spaces with our atoms, it also allows us to u
 
 ## Lists
 
+TODO: Should list elements be separated by commas or spaces?
+
 A list in Prime is represented much as they are in Prolog, e.g. `[a, b, c]`. And Prime, like Prolog, can do head-tail pattern matching, but to do this it uses a slightly different notation. For example, in Prolog one might write:
 
     in(H, [H|T]).
@@ -99,17 +101,17 @@ In Prime we would write:
 
     h' is in [h',t*].
 
-Clearly this fact states that if something is the head of the list, then it *is in* the list. WE can admire that the Prolog code is so concise, but it also proves more difficult to understand, especially as rules become more complex. The Prime code, while not quite as concise, reads almost like English. There is almost no barrier at all to comprehending it's meaning.
+Clearly this fact states that if something is the head of the list, then it *is in* the list. We can admire that the Prolog code is so concise, but it also proves more difficult to understand, especially as rules become more complex. The Prime code, while not quite as concise, reads almost like English. There is almost no barrier at all to comprehending it's meaning.
 
 Ok, our simple fact is pretty trivial. But now watch this:
 
-    x' is in [_,t*] :-
-      x' is in t'.
+    x' is in [_,t*] :
+        x' is in t'.
 
 Now we are saying that something is in a list if we can prove that, although it isn't the head of the list, it is nonetheless the head of rest of the list. This is called a recursive rule, by the way, because it refers to itself. In Prolog, if your were curious, that would be written:
 
     in(X,[_,T]) :-
-      in(X,T).
+        in(X,T).
 
 Given this rule we can query to see that it actually works.
 
@@ -129,9 +131,11 @@ We can treat maps in much the same way as we treat lists. The only difference is
     TODO
 
 
-## Trees and Graphs
+## Trees/Graphs
 
 Prime can work with trees and graphs just as easily as it can work with lists...
+
+    TODO
 
 
 ## Tables and Matrices
@@ -139,16 +143,7 @@ Prime can work with trees and graphs just as easily as it can work with lists...
 TODO: Are lists of lists enough to represent tables and matrices?
 
 
-## Math
-
-Prime has build math logic. But you might be a little suprise by how fits in the rest of the logic.
-
-    player' score is s' :-
-      player' hit h' bad guys,
-      player' level is l',
-      s' = l' * h'.
-
-## Subfacts
+## Sub-facts
 
 Sub-facts are facts within facts. Sub-facts allow us built more complex facts. For example:
 
@@ -159,6 +154,24 @@ Sub-facts are facts within facts. Sub-facts allow us built more complex facts. F
 
 We can also use sub-queries to write more concise rules.
 
-    player' score is s' :-
-      s' = (player' hit _ bad guys) * (player' level is _).
+    player' score is score' :
+        score' = (player' hit _ bad guys) * (player' level is _).
+
+## Math
+
+Prime has built-in math logic. You might be a little surprised by how math is applied, because it works via logical statement, like everything else in the language, and not via immediate procedure.
+
+    player' score is score' :
+        player' hit hits' bad guys,
+        player' level is level',
+        score' = level' * hits'.
+
+
+# I/O
+
+Because Prime in inherently parallel, all interaction with the "outside world" must be tamed such that results occur in predictable order. 
+
+    TODO
+
+
 
