@@ -1,10 +1,10 @@
 Prime is actually a very simply language. If you have any understanding of Prolog, you are going get Prime almost immediately. If you don't understand Prolog, don't worry, it's not that hard --and just bare with us when we contrast Prime to Prolog.
 
-Prime programs are written as a set of facts, each fact being a simple list of words. For instance lets write a very simple fact to which we all would agree.
+Prime programs are written as a set of facts, each fact being a simple list of words, or more technically speaking, *atoms*. For instance lets write a very simple fact to which we all would agree.
 
     Socrates is a man.
 
-That was easy. Does it strike you that that is a perfectly acceptable Prime program? Okay, maybe not so useful yet, but lets add a bit more.
+That was easy. Does it strike you that is a perfectly acceptable Prime program? Okay, maybe not so useful yet, but lets add a bit more.
 
     x' is mortal : x' is a man.
 
@@ -23,7 +23,7 @@ If you know Prolog, you know the above code is the same as the classic Prolog ex
     => P = socrates
     => yes
 
-The differences between Prime and Prolog here a fairly obvious. Prime's syntax is less structured. It doesn't require all the parenthesis and commas between parameters. Technically speaking, Prolog is a *predicate* based language. Prime on the other hand has no special words, all atoms are equally significant.
+The syntax differences between Prime and Prolog a fairly obvious. Prime's syntax is less structured. It doesn't require all the parenthesis and commas between parameters. Technically speaking, Prolog is a *predicate* language. Prime on the other hand has no such special words, all atoms are equally significant.
 
 Now let's take it up notch.
 
@@ -44,6 +44,8 @@ Now let's take it up notch.
 
 Notice what we have done here. Instead of using the underscore `_`, we have used named *variable slots*, these are similar to variables of other programming language. To designate a variable slot we simply append the name with an a prime mark, i.e. an apostrophe since our keyboards don't have a *real* prime mark. Using named variables we can make rules with much more complex relationships. The `_` is generally reserved for slots that don't matter --they can be anything and what they are has no baring to what we are saying.
 
+**TODO: Should we use `*` instead of `_` for ignored slots?**
+
 Now let's ask some questions.
 
     John like trains?
@@ -56,7 +58,7 @@ Yep, because it matches with the second fact in the database.
 
 Using the `likes` rule we can see that Helen`s hobby is trainspotting and John's hobby is trainspotting, hence Helen likes John.
 
-    Time likes Helen?
+    Tim likes Helen?
     => false.
 
 There are no simple facts to match this and when we try to use the rule we can not find a hobby which Tim shares with Helen, so it fails.
