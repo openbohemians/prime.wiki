@@ -54,15 +54,15 @@ conclusions when queried. The colon is typically read as "if" or "because".
 
         x' is odd | x' is even.
 
-   These are the overarching rules for the composition of expressions in Prime.
-   The remainder the this chapter describes the syntax of the individual terms of
-   an expression and what they can represent.
+These are the overarching rules for the composition of expressions in Prime.
+The remainder the this chapter describes the syntax of the individual terms of
+an expression and what they can represent.
 
 ### Variables
 
 Variable are used in relate commonality between clauses.
 
-Variables can be desingated as unamed ordered. For example:
+Variables can be designated as unnamed ordered. For example:
 
     _ likes _ : _ is a friend of _.
 
