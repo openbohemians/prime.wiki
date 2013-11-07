@@ -1,5 +1,11 @@
 Under the hood Prime works just like Prolog. It use a solution search algorithm call backtracking ...
 
+## Knowledge Tree
+
+Prime uses a *knoweldge tree* to record all facts. Using a tree structure
+makes fact searching very fast. In addition each branch can be searched
+concurrently, taking advantage of any number of available processors.
+
 ## Concurrency
 
 Unlike traditional Prolog, Prime's algorithm is inherently concurrent, and massively concurrent at that. Prime can take advantage of as many processors as your system has available. It does this via Prime's backtracking algorithm. When ever Prime reaches a choice point it splits the search up into separate light-weight concurrent routines. It does up to a specific number of routines dependent on a systems architecture a runtime setting. As routines return new routines are made available other choice points.
