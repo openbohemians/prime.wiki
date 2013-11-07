@@ -1,4 +1,4 @@
-## Basics of Syntax
+# Basics of Syntax
 
 Prime has very sparse and free-form syntax. The Prime programmer more or less
 simply describes the logic of a program as he or she might describe it in natural
