@@ -1,3 +1,5 @@
+# 1. Introduction
+
 Prime is actually a very simply language. If you have any understanding of Prolog, you are going get Prime almost immediately. If you don't understand Prolog, don't worry, it's not that hard --and just bare with us when we contrast Prime to Prolog.
 
 Prime programs are written as a set of facts, each fact being a simple list of words, or more technically speaking, *atoms*. For instance lets write a very simple fact to which we all would agree.
