@@ -21,38 +21,38 @@ strict rules to which the programmer must adhere.
 1. An expression that ends in a period is taken as a fact. The period must be
 followed by a space or a newline, for Prime to recognize it. For instance,
 
-   Center weight is 1.9 lbs.
+        Center weight is 1.9 lbs.
 
 In this expression the period between the `1` and the `9` does not signify
 the terminus of a fact. But the period after `lbs` does.
 
 2. An expression that ends in a question mark is a query.
 
-   Center weight is 1.9 lbs?
-   >> true.
+        Center weight is 1.9 lbs?
+        >> true.
 
 3. Expressions separated by colons are related via logical If. These
 are called rules and define a casual relation that prime can use to draw
 conclusions when queried. The colon is typically read as "if" or "because".
 
-    x' is tall: height of x' is greater than 6 ft.
+        x' is tall: height of x' is greater than 6 ft.
 
 4. Expressions separated by commas are related via logical And.
 
-    x' > 0, x' < 4.
+        x' > 0, x' < 4.
 
 So in this example, for the whole clause to be true, each of the two expressions
 much be true. This will be true, of course, for any number between 0 and 4.
 
 5. Expressions separated by semicolons are related via logical Or.
 
-    x' is odd; x' is even.
+        x' is odd; x' is even.
 
 For any integer, this statement is always true.
 
 5. Expressions separated by bar are related via logical Xor, exclusive Or.
 
-    x' is odd | x' is even.
+        x' is odd | x' is even.
 
 These are the overarching rules for the composition of expressions in Prime.
 The remainder the this chapter describes the syntax of the individual terms of
