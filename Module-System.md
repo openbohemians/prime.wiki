@@ -1,14 +1,15 @@
-Prime's module system is very simple. A special directive is used to import a given URI. This URI can be either the name of a standard library or a third party library in Prime's library lookup path or a full qualified URL.
+# Module System
 
-A local import loads a file within the same project, i.e. relative to the current file.
+Prime's module system is purposefully very simple. There are no special package conventions, no module declarations and no need for a specialized package system installs. For Prime, the module and the file path have a one to one correspondence.
 
-    @import math.
+An immediate directive is used to import external Prime programs for a given a URI. The URI can be either a local path or a fully qualified URL
 
-A global import loads a file from a remote resource.
+Local imports are used to load files internal to the current project and relative to importing file. This is the means by which Prime programs are built out of multiple files.
 
-    @import git "git://github.com/openbohemians/prime" lib/math 1.1.
+    import helper!
 
-Prime supports all major source control systems, such as git, hg, darcs and svn, as well more direct download mechanisms like html and ftp.
+Global imports load files from remote resources given a URL and optional information describing the source control system and tag/branch to use.
 
-In actuality global files are cached to the local file system and are only download upon request
-by using the prime build tool.
+    import git://github.com/openbohemians/prime lib/math 1.1!
+
+Prime supports all major source control systems, such as git, hg, darcs and svn, as well more direct download mechanisms like http and ftp. In actuality, global files are cached to the local file system and are only download upon request by using the `prime` tool.
