@@ -35,38 +35,6 @@ An expression that ends in a question mark is a query.
     Center weight is 1.9 lbs?
     >> true.
 
-## Logical Composition
-
-Expressions can be combined via logical relationships.
-
-Expressions separated by colons are related via *logical-if*. These are
-called rules and define a casual relation that Prime can use to draw
-conclusions when queried. The colon is typically read as "if" or "because".
-
-    x' is tall: height of x' is greater than 6 ft.
-
-Expressions separated by commas are related via *logical-and*.
-
-    x' > 0, x' < 4.
-
-So in this example, for the whole clause to be true, each of the two expressions
-much be true. This will be true, of course, for any number between 0 and 4.
-
-Expressions separated by semicolons are related via *logical-or*.
-
-    x' is fast; x' is tiny.
-
-Notice that these expressions are not mutually exclusive. Something could
-be both fast and tiny and the fact would be equally true.
-
-To achieve exclusion, *logical-xor*, short for *exclusive or*, is expressed with a bar.
-
-    x' is odd | x' is even.
-
-These are the only rules for the logical composition of expressions. Which means that 
-other than `.`, `?`, `:`, `,`, `;` and `|` are reserved and cannot be used for free 
-expression if followed by whitespace or a newline.
-
 ## Variables
 
 Variable are used in relate commonality between clauses.
@@ -133,6 +101,38 @@ answer. If the variable slot was named,
 
 Then the query returns a map. Queries of this form a generally used for
 debugging. Sub-queries are used for coding logic.
+
+## Logical Composition
+
+Expressions can be combined via logical relationships.
+
+Expressions separated by colons are related via *logical-if*. These are
+called rules and define a casual relation that Prime can use to draw
+conclusions when queried. The colon is typically read as "if" or "because".
+
+    x' is tall: height of x' is greater than 6 ft.
+
+Expressions separated by commas are related via *logical-and*.
+
+    x' > 0, x' < 4.
+
+So in this example, for the whole clause to be true, each of the two expressions
+much be true. This will be true, of course, for any number between 0 and 4.
+
+Expressions separated by semicolons are related via *logical-or*.
+
+    x' is fast; x' is tiny.
+
+Notice that these expressions are not mutually exclusive. Something could
+be both fast and tiny and the fact would be equally true.
+
+To achieve exclusion, *logical-xor*, short for *exclusive or*, is expressed with a bar.
+
+    x' is odd | x' is even.
+
+These are the only rules for the logical composition of expressions. Which means that 
+other than `.`, `?`, `:`, `,`, `;` and `|` are reserved and cannot be used for free 
+expression if followed by whitespace or a newline.
 
 
 ## Collections
