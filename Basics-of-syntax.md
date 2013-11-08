@@ -11,7 +11,7 @@ queries have no particular structure that must be followed. They can be expresse
 language, or they can be very abstract --even pictorial. Because of this high degree of
 expressiveness, they a called *expressions*.
 
-### Expressions
+## Expressions
 
 Prime programs are written as a set of simple and complex *expressions*. We use
 the term expression because it is left to the programmer to decide how the logic
@@ -34,6 +34,10 @@ An expression that ends in a question mark is a query.
 
     Center weight is 1.9 lbs?
     >> true.
+
+## Logical Composition
+
+Expressions can be combined via logical relationships.
 
 Expressions separated by colons are related via *logical-if*. These are
 called rules and define a casual relation that Prime can use to draw
@@ -63,7 +67,7 @@ These are the only rules for the logical composition of expressions. Which means
 other than `.`, `?`, `:`, `,`, `;` and `|` are reserved and cannot be used for free 
 expression if followed by whitespace or a newline.
 
-### Variables
+## Variables
 
 Variable are used in relate commonality between clauses.
 
@@ -94,7 +98,7 @@ Optionally the variables can have trailing underscores as well.
 Then again maybe we shouldn't bother with ordered slots? And maybe then
 we can get rid of the named underscore notation all together?</i>
 
-### Facts
+## Facts
 
 Facts are bases of ... langauge. They can ba as simple as stating something
 exists, e.g.
@@ -113,7 +117,7 @@ It really does not matter what the fact is. All that matters is that the
 programmer use a set of consistant expressions to represent their mental
 model which can be inter-related via rules and logical compositions.
 
-### Queries
+## Queries
 
 Queries are used to ask the knowledge base for information based on the
 facts it contains. Queries end in a question mark.
@@ -129,6 +133,9 @@ answer. If the variable slot was named,
 
 Then the query returns a map. Queries of this form a generally used for
 debugging. Sub-queries are used for coding logic.
+
+
+## Collections
 
 ### Lists
 
@@ -210,7 +217,7 @@ The branches can though of as a list and matched in the same fashion.
 It is interesting to note that tree with nodes containing only single branches
 are equivalent to linked lists.
 
-### Sub-expressions
+## Sub-expressions
 
 Expressions can be embedded in other expressions. For short expressions this
 often makes for more concise, and thus easier to read code.
@@ -226,5 +233,5 @@ Sub-expressions can also be used to make sub-queries.
 
 Which is to say, whomever likes Socrates also likes Philosopy.
 
-<i>NOTE: How is this implemtented? As a rule or as a set of facts? Should the 
+<i>NOTE: How is this implemented? As a rule or as a set of facts? Should the 
 programmer have some way to specify which? Maybe a `!` terminator?</i>
