@@ -1,25 +1,29 @@
 # 2. Basics of Syntax
 
-Prime has very sparse and free-form syntax. The Prime programmer more or less
-simply describes the logic of a program as he or she might describe it in natural
-language. This is in contrast to Prolog, which uses a strict predicate logic
-with a mathematical function-like syntax.
+Prime has very flexible syntax. The Prime programmer more or less simply describes the
+logic of a program as he or she might in natural language. This is in contrast to Prolog,
+which uses a strict predicate logic with a mathematical function-like syntax.
 
-Prime programs are made up of *facts* and *queries*, and these are composed 
-of various *terms*. Terms are either compositions of other terms, e.g. lists,
-or *atoms*. Atoms can be either a name, a number or data string (raw or encoded).
-Names and numbers tend to make up the bulk of a Prime program's logic, whereas
-data is typically used only for I/O.
+Prime programs are made up of *facts* and *queries* which are composed of names, numbers
+and data strings (raw or encoded), and collections thereof. Names and numbers tend to make
+up the bulk of a Prime program's logic, whereas data is used primarily for I/O. Facts and
+queries have no particular structure that must be followed. They can be expressed in plain
+language, or they can be very abstract --even pictorial. Because of this high degree of
+expressiveness, they a called *expressions*.
 
 ### Expressions
 
 Prime programs are written as a set of simple and complex *expressions*. We use
 the term expression because it is left to the programmer to decide how the logic
 of program will be expressed in words and symbols. There are only a handful of 
-strict rules to which the programmer must adhere.
+rules to which the programmer must adhere in composing expressions.
+
+Expressions are made up of terms, where terms are either alphanumeric words,
+numbers or one of the recognized collection types. All terms are separated
+from one another by white spaces.
 
 An expression that ends in a period is taken as a fact. The period must be
-followed by a space or a newline, for Prime to recognize it. For instance,
+followed by a space or a newline in order for Prime to recognize it. For instance,
 
     Center weight is 1.9 lbs.
 
@@ -31,30 +35,33 @@ An expression that ends in a question mark is a query.
     Center weight is 1.9 lbs?
     >> true.
 
-Expressions separated by colons are related via logical If. These
-are called rules and define a casual relation that prime can use to draw
+Expressions separated by colons are related via *logical-if*. These are
+called rules and define a casual relation that Prime can use to draw
 conclusions when queried. The colon is typically read as "if" or "because".
 
     x' is tall: height of x' is greater than 6 ft.
 
-Expressions separated by commas are related via logical And.
+Expressions separated by commas are related via *logical-and*.
 
     x' > 0, x' < 4.
 
 So in this example, for the whole clause to be true, each of the two expressions
 much be true. This will be true, of course, for any number between 0 and 4.
 
-Expressions separated by semicolons are related via logical Or.
+Expressions separated by semicolons are related via *logical-or*.
 
-    x' is odd; x' is even.
+    x' is fast; x' is tiny.
 
-For any integer, this statement is always true.
+Notice that these expressions are not mutually exclusive. Something could
+be both fast and tiny and the fact would be equally true.
 
-Expressions separated by bar are related via logical Xor, exclusive Or.
+To achieve exclusion, *logical-xor*, short for *exclusive or*, is expressed with a bar.
 
     x' is odd | x' is even.
 
-These are the only rules for the composition of expressions.
+These are the only rules for the logical composition of expressions. Which means that 
+other than `.`, `?`, `:`, `,`, `;` and `|` are reserved and cannot be used for free 
+expression if followed by whitespace or a newline.
 
 ### Variables
 
