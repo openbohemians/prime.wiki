@@ -8,7 +8,7 @@ concurrently, taking advantage of any number of available processors.
 
 ## Concurrency
 
-Unlike traditional Prolog, Prime's algorithm is inherently concurrent, and massively concurrent at that. Prime can take advantage of as many processors as your system has available. It does this via Prime's backtracking algorithm. When ever Prime reaches a choice point it splits the search up into separate light-weight concurrent routines. It does up to a specific number of routines dependent on a systems architecture a runtime setting. As routines return new routines are made available other choice points.
+Prime's unification algorithm is inherently concurrent, and massively concurrent at that. Prime can take advantage of as many processors as a system has available. When the algorithm reaches a choice point it splits the search up into separate light-weight concurrent routines. It creates as many concurrent routines as the system architecture and optional runtime settings allow. As these routines return their results, new routines are made available for other choice points.
 
 TODO: Explain backtracking a bit here to make this clearer.
 
