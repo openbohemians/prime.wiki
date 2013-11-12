@@ -37,34 +37,37 @@ An expression that ends in a question mark is a query.
 
 ## Variables
 
-Variable are used in relate commonality between clauses.
+Variables create relationships between between logically composed expressions.
 
-Variables can be designated as unnamed ordered. For example:
-
-    _ likes _ : _ is a friend of _.
-
-If the order is not the same, numbers slots can be used. 
-
-    _ likes _ : _2 is a friend of _1.
-
-Variable slots can also be named. There are two notations for this.
-The modern apostrophe suffix notation is the recommended syntax and
-will be used in most examples throughout the Prime documentation.
+In Prime variables are typically designated by *named variable slots* using the apostrophe
+suffix notation.
 
     x' is tall : x' is greater than 6 ft in height.
 
-But the traditional Prolog underscore prefix notation is also supported:
+Traditional Prolog notation uses an underscore prefix. This notation is supported but is not
+recommended (it may be deprecated in the future).
 
     _x is tall : _x is greater than 6 ft in height.
 
-Optionally the variables can have trailing underscores as well.
+A trailing underscores can be added as well, which is more aesthetically pleasing to some.
 
     _x_ is tall : _x_ is greater than 6 ft in height.
 
-<i>TODO: What to use for throw-away slots? Prolog used `_`, but if Prime uses
-`_` for ordered slots, then we need something else. Maybe `*` or `_*`?
-Then again maybe we shouldn't bother with ordered slots? And maybe then
-we can get rid of the named underscore notation all together?</i>
+But don't mix and match styles in the same file. The main thing is to pick the style you like
+most and stick with it.
+
+Besides named variables, Prime supports ordered variable slots by number.
+
+    _1_ likes _2_ : _1_ is a friend of _2_.
+
+The difference between named and numbered variables is in the result of a query. If only numbers are used, a *list* is the result. If any names are used, then a *map* is the result.
+
+If a slot is irrelevant to the meaning of the expression, then a throw-away
+slot can be used.
+
+   x' likable : _ likes x'.
+
+In queries, if the unnamed slots are used in conjunction with named or numbered slots then the results matching the unnamed slots will not be included. However, if unnamed slots are the only type of slot used then it will return ordered results (a list) for each.
 
 ## Facts
 
