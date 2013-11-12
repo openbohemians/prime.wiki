@@ -4,6 +4,8 @@ Welcome to the homepage of the Prime programming language!
 2. [[Basics of Syntax]]
 3. [[Module System]]
 4. [[I/O Module]]
-5. [[Advanced]]
-6. [[Implementation]]
+5. [[Math Module]]
+6. [[Web Module]]
+7. [[Advanced]]
+8. [[Implementation]]
 
