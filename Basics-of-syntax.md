@@ -9,7 +9,7 @@ and data strings (raw or encoded), and collections thereof. Names and numbers te
 up the bulk of a Prime program's logic, whereas data is used primarily for I/O. Facts and
 queries have no particular structure that must be followed. They can be expressed in plain
 language, or they can be very abstract --even pictorial. Because of this high degree of
-expressiveness, they a called *expressions*.
+expressiveness, they are called *expressions*.
 
 ## Expressions
 
@@ -71,8 +71,7 @@ In queries, if the unnamed slots are used in conjunction with named or numbered 
 
 ## Facts
 
-Facts are bases of ... langauge. They can ba as simple as stating something
-exists, e.g.
+Facts are bases of ... language. They can be as simple as stating something exists, e.g.
 
     tiger.
 
@@ -80,13 +79,19 @@ Qualifying something that exits.
 
     red car.
 
-All the way up to stating some expressive truism.
+They might state some expressive truism.
 
     The world is round.
 
+They can even go so far as to *depict* a concept.
+
+*TODO: Better example.*
+
+    // : /\ ^^
+
 It really does not matter what the fact is. All that matters is that the 
-programmer use a set of consistant expressions to represent their mental
-model which can be inter-related via rules and logical compositions.
+programmer use a set of consistent expressions to represent their mental
+model which can be inter-related via logical compositions.
 
 ## Queries
 
