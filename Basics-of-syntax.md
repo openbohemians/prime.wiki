@@ -243,3 +243,25 @@ Which is to say, whomever likes Socrates also likes Philosopy.
 
 <i>NOTE: How is this implemented? As a rule or as a set of facts? Should the 
 programmer have some way to specify which? Maybe a `!` terminator?</i>
+
+## Procedures
+
+*TODO: Maybe the `::` notation is distinct enough from `:`?*
+
+Prime expressions are naturally concurrent....
+
+But to work within the constraints of the real world, there must be a way to reign in this concurrency and have Prime act in an orderly sequential manner. This is necessary to work with I/O --in functional languages what are generally referred to as *side effects*.
+
+Writing a procedure is almost precisely the same as writing a rule. But instead of a `:` we use a `::`. For example, to output three numbers in order to standard output we could write:
+
+    main ::
+      tell user "1",
+      tell user "2",
+      tell user "3".
+
+If we did not make this a procedure using `::`, and instead made it a rule with `:`, then there would be no guarantee that the output of these numbers would in the give order.
+
+(Those familiar with functional language might recognize this as monadic behavior. But as of this writing, whether this is actually implemented as a monad or not remains to be determined.)
+
+
+
