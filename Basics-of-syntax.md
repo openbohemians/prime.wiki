@@ -33,7 +33,7 @@ the terminus of a fact. But the period after `lbs` does.
 An expression that ends in a question mark is a query.
 
     Center weight is 1.9 lbs?
-    >> true.
+    -> true.
 
 ## Variables
 
@@ -142,13 +142,47 @@ These are the only rules for the logical composition of expressions. Which means
 other than `.`, `?`, `:`, `,`, `;` and `|` are reserved and cannot be used for free 
 expression if followed by whitespace or a newline.
 
+## Sub-expressions
+
+Expressions can be embedded in other expressions. For short expressions this
+often makes for more concise, and thus easier to read code.
+
+    red car.
+    blue car.
+    (red car) is fast.
+    (blue car) is slow.
+
+Sub-expressions can also be used to make sub-queries.
+
+    (_ likes Socrates) likes Philosophy.
+
+Which is to say, whomever likes Socrates also likes Philosopy.
+
+<i>NOTE: How is this implemented? As a rule or as a set of facts? Should the 
+programmer have some way to specify which? Maybe a `!` terminator?</i>
+
+
+## Atoms
+
+### Names
+
+Names are simply symbols having some representative meaning.
+
+### Numbers
+
+Prime represents numbers a rational numbers to minimize inaccuracy and imprecisions.
+
 
 ## Collections
+
+## Strings
+
+...
 
 ### Lists
 
 Prime supports lists in similar fashion to Prolog. However, lists in Prime
-are not structed as linked lists but rather as binary search trees. This makes
+are not structured as linked lists but rather as binary search trees. This makes
 them more flexible, as well as a subset of the more general Tree type that
 Prime supports.
 
@@ -225,24 +259,6 @@ The branches can though of as a list and matched in the same fashion.
 It is interesting to note that tree with nodes containing only single branches
 are equivalent to linked lists.
 
-## Sub-expressions
-
-Expressions can be embedded in other expressions. For short expressions this
-often makes for more concise, and thus easier to read code.
-
-    red car.
-    blue car.
-    (red car) is fast.
-    (blue car) is slow.
-
-Sub-expressions can also be used to make sub-queries.
-
-    (_ likes Socrates) likes Philosophy.
-
-Which is to say, whomever likes Socrates also likes Philosopy.
-
-<i>NOTE: How is this implemented? As a rule or as a set of facts? Should the 
-programmer have some way to specify which? Maybe a `!` terminator?</i>
 
 ## Procedures
 
