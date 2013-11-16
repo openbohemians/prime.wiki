@@ -36,26 +36,32 @@ An expression that ends in a question mark is a query.
     -> true.
 
 
-## Atoms
+## Terms
 
-### Names
+### Atoms
+
+#### Names
 
 Names are simply symbols having some representative meaning. They can be any alphanumeric text as long the start with a letter and contain no whitespace.
 
-### Numbers
+#### Numbers
 
 Prime supports the full spectrum of numerical types and represents numbers in order to minimize inaccuracy and imprecision. Numbers can take on variety of forms. All of the following are recognized by Prime as numbers.
 
     1  +1  -1  1.0  1.0e10  1/4  1i  1+2i  0.33(3)
 
-### Strings
+#### Strings
 
 Strings represent data. Typically this data has an encoding, by default that encoding is UTF-8. But
 strings can also be raw binary data. It's easy to think of strings as names that allow spaces, but strings are actually more like lists in that they can manipulated and have matching semantics.
 
 **TODO: Do we use Regexp, PIC images or other for string matching?**
 
-### Lists
+**TODO: Are string really collections? Collections of codpoints? Or does that not matter in this context?**
+
+### Collections
+
+#### Lists
 
 Prime supports lists in similar fashion to Prolog. However, lists in Prime
 are not structured as linked lists but rather as binary search trees. This makes
@@ -80,7 +86,7 @@ As well as more varied patterns.
 
     [a' b' m* y' z']
 
-### Maps
+#### Maps
 
 Maps are associative lists. They map a key to a value. Keys are unique and
 typically order is insignificant, although Prime perserves order which can 
@@ -109,7 +115,7 @@ You can treat lists like maps, and the keys will just be the positional index.
 This makes it much easier to work with list and maps since one doesn't have to 
 learn a seprate set of expressions for working with each of them.
 
-### Trees
+#### Trees
 
 <i>NOTE: The syntax for trees is still a work in progress. One question that still
 needs to be considered is the order of branches --how can it be controlled?
@@ -211,7 +217,7 @@ answer. If the variable slot was named,
 Then the query returns a map. Queries of this form a generally used for
 debugging. Sub-queries are used for coding logic.
 
-## Logical Composition
+## Logic
 
 Expressions can be combined via logical relationships.
 
@@ -244,6 +250,8 @@ other than `.`, `?`, `:`, `,`, `;` and `|` are reserved and cannot be used for f
 expression if followed by whitespace or a newline.
 
 ## Sub-expressions
+
+**TODO: Not sure sub-expressions are needed, or even a good idea.**
 
 Expressions can be embedded in other expressions. For short expressions this
 often makes for more concise, and thus easier to read code.
