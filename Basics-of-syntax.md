@@ -35,6 +35,107 @@ An expression that ends in a question mark is a query.
     Center weight is 1.9 lbs?
     -> true.
 
+
+## Atoms
+
+### Names
+
+Names are simply symbols having some representative meaning. They can be any alphanumeric text as long the start with a letter and contain no whitespace.
+
+### Numbers
+
+Prime supports the full spectrum of numerical types and represents numbers in order to minimize inaccuracy and imprecision. Numbers can take on variety of forms. All of the following are recognized by Prime as numbers.
+
+    1  +1  -1  1.0  1.0e10  1/4  1i  1+2i  0.33(3)
+
+### Strings
+
+Strings represent data. Typically this data has an encoding, by default that encoding is UTF-8. But
+strings can also be raw binary data. It's easy to think of strings as names that allow spaces, but strings are actually more like lists in that they can manipulated and have matching semantics.
+
+**TODO: Do we use Regexp, PIC images or other for string matching?**
+
+### Lists
+
+Prime supports lists in similar fashion to Prolog. However, lists in Prime
+are not structured as linked lists but rather as binary search trees. This makes
+them more flexible, as well as a subset of the more general Tree type that
+Prime supports.
+
+In code lists are designated with square brackets, elements separated by spaces.
+
+    [1 2 3]
+
+Pattern matching can be used in lists to match the heat and tail of a list.
+
+    [h' t*]
+
+Prime's list are more flexible than lists in other funtional languages because
+they are implemented as binary search trees, rather then simple linked lists.
+This makes it possible to also do body/foot pattern matching.
+
+    [b* f']
+
+As well as more varied patterns.
+
+    [a' b' m* y' z']
+
+### Maps
+
+Maps are associative lists. They map a key to a value. Keys are unique and
+typically order is insignificant, although Prime perserves order which can 
+be useful in some cases.
+
+    [a:1 b:2 c:3]
+
+Pattern matching on maps works much like it does for lists.
+
+    [k':v']
+
+This matches any key-value pair.
+
+    [x:v']
+
+This matches value of entry with key `x`. There will be only one.
+
+    [k':x]
+
+And this matches all keys that have value `x`. This will be a list since there
+can be more than one. Querying values with given keys is much more
+efficient than the converse.
+
+It is most helpful to know that lists and maps share the same interface in Prime.
+You can treat lists like maps, and the keys will just be the positional index.
+This makes it much easier to work with list and maps since one doesn't have to 
+learn a seprate set of expressions for working with each of them.
+
+### Trees
+
+<i>NOTE: The syntax for trees is still a work in progress. One question that still
+needs to be considered is the order of branches --how can it be controlled?
+Does it need to be?</i>
+
+In addition to lists, Prime can work with trees, including directed graphs,
+in similar fashion.
+
+    [ root' < left' right' ]
+    [ left' > root' < right' ]
+    [ left' right' > root' ]
+
+All three examples are equivalent, each pattern matching a binary tree node.
+Nodes can have any number of branches.
+
+    [ root' < a' ]
+    [ root' < a' b' c' d' ]
+
+The branches can though of as a list and matched in the same fashion.
+
+    [ root' < h' t* ]
+
+It is interesting to note that tree with nodes containing only single branches
+are equivalent to linked lists.
+
+
 ## Variables
 
 Variables create relationships between between logically composed expressions.
@@ -156,126 +257,26 @@ Sub-expressions can also be used to make sub-queries.
 
     (_ likes Socrates) likes Philosophy.
 
-Which is to say, whomever likes Socrates also likes Philosopy.
+Which is to say, whomever likes Socrates also likes Philosophy.
 
 <i>NOTE: How is this implemented? As a rule or as a set of facts? Should the 
 programmer have some way to specify which? Maybe a `!` terminator?</i>
-
-
-## Atoms
-
-### Names
-
-Names are simply symbols having some representative meaning.
-
-### Numbers
-
-Prime represents numbers a rational numbers to minimize inaccuracy and imprecisions.
-
-
-## Collections
-
-## Strings
-
-...
-
-### Lists
-
-Prime supports lists in similar fashion to Prolog. However, lists in Prime
-are not structured as linked lists but rather as binary search trees. This makes
-them more flexible, as well as a subset of the more general Tree type that
-Prime supports.
-
-In code lists are designated with square brackets, elements separated by spaces.
-
-    [1 2 3]
-
-Pattern matching can be used in lists to match the heat and tail of a list.
-
-    [h' t*]
-
-Prime's list are more flexible than lists in other funtional languages because
-they are implemented as binary search trees, rather then simple linked lists.
-This makes it possible to also do body/foot pattern matching.
-
-    [b* f']
-
-As well as more varied patterns.
-
-    [a' b' m* y' z']
-
-### Maps
-
-Maps are associative lists. They map a key to a value. Keys are unique and
-typically order is insignificant, although Prime perserves order which can 
-be useful in some cases.
-
-    [a:1 b:2 c:3]
-
-Pattern matching on maps works much like it does for lists.
-
-    [k':v']
-
-This matches any key-value pair.
-
-    [x:v']
-
-This matches value of entry with key `x`. There will be only one.
-
-    [k':x]
-
-And this matches all keys that have value `x`. This will be a list since there
-can be more than one. Querying values with given keys is much more
-efficient than the converse.
-
-It is most helpful to know that lists and maps share the same interface in Prime.
-You can treat lists like maps, and the keys will just be the positional index.
-This makes it much easier to work with list and maps since one doesn't have to 
-learn a seprate set of expressions for working with each of them.
-
-### Trees
-
-<i>NOTE: The syntax for trees is still a work in progress. One question that still
-needs to be considered is the order of branches --how can it be controlled?
-Does it need to be?</i>
-
-In addition to lists, Prime can work with trees, including directed graphs,
-in similar fashion.
-
-    [ root' < left' right' ]
-    [ left' > root' < right' ]
-    [ left' right' > root' ]
-
-All three examples are equivalent, each pattern matching a binary tree node.
-Nodes can have any number of branches.
-
-    [ root' < a' ]
-    [ root' < a' b' c' d' ]
-
-The branches can though of as a list and matched in the same fashion.
-
-    [ root' < h' t* ]
-
-It is interesting to note that tree with nodes containing only single branches
-are equivalent to linked lists.
 
 
 ## Procedures
 
 *TODO: Maybe the `::` notation is distinct enough from `:`?*
 
-Prime expressions are naturally concurrent....
-
-But to work within the constraints of the real world, there must be a way to reign in this concurrency and have Prime act in an orderly sequential manner. This is necessary to work with I/O --in functional languages what are generally referred to as *side effects*.
+Prime expressions are naturally concurrent ... But to work within the constraints of the real world, there must be a way to reign in this concurrency and have Prime act in an orderly sequential manner. This is necessary to work with I/O --in functional languages what are generally referred to as *side effects*.
 
 Writing a procedure is almost precisely the same as writing a rule. But instead of a `:` we use a `::`. For example, to output three numbers in order to standard output we could write:
 
     main ::
-      tell user "1",
-      tell user "2",
-      tell user "3".
+      write to stdout "1",
+      write to stdout "2",
+      write to stdout "3".
 
-If we did not make this a procedure using `::`, and instead made it a rule with `:`, then there would be no guarantee that the output of these numbers would in the give order.
+If we did not make this a procedure using `::`, and instead made it a rule with `:`, then there would be no guarantee these numbers would printed in the give order.
 
 (Those familiar with functional language might recognize this as monadic behavior. But as of this writing, whether this is actually implemented as a monad or not remains to be determined.)
 
