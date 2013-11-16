@@ -1,5 +1,7 @@
 # 2. Basics of Syntax
 
+## Overview
+
 Prime has very flexible syntax. The Prime programmer more or less simply describes the
 logic of a program as he or she might in natural language. This is in contrast to Prolog,
 which uses a strict predicate logic with a mathematical function-like syntax.
@@ -11,46 +13,21 @@ queries have no particular structure that must be followed. They can be expresse
 language, or they can be very abstract --even pictorial. Because of this high degree of
 expressiveness, they are called *expressions*.
 
-## Expressions
-
-Prime programs are written as a set of simple and complex *expressions*. We use
-the term expression because it is left to the programmer to decide how the logic
-of program will be expressed in words and symbols. There are only a handful of 
-rules to which the programmer must adhere in composing expressions.
-
-Expressions are made up of terms, where terms are either alphanumeric words,
-numbers or one of the recognized collection types. All terms are separated
-from one another by white spaces.
-
-An expression that ends in a period is taken as a fact. The period must be
-followed by a space or a newline in order for Prime to recognize it. For instance,
-
-    Center weight is 1.9 lbs.
-
-In this expression the period between the `1` and the `9` does not signify
-the terminus of a fact. But the period after `lbs` does.
-
-An expression that ends in a question mark is a query.
-
-    Center weight is 1.9 lbs?
-    -> true.
-
+Expressions are made up of terms, where terms are either names, numbers, data strings or a collection thereof, or variables that can stand-in for any of these. All terms are separated from one another by whitespace.
 
 ## Terms
 
-### Atoms
-
-#### Names
+### Names
 
 Names are simply symbols having some representative meaning. They can be any alphanumeric text as long the start with a letter and contain no whitespace.
 
-#### Numbers
+### Numbers
 
 Prime supports the full spectrum of numerical types and represents numbers in order to minimize inaccuracy and imprecision. Numbers can take on variety of forms. All of the following are recognized by Prime as numbers.
 
     1  +1  -1  1.0  1.0e10  1/4  1i  1+2i  0.33(3)
 
-#### Strings
+### Strings
 
 Strings represent data. Typically this data has an encoding, by default that encoding is UTF-8. But
 strings can also be raw binary data. It's easy to think of strings as names that allow spaces, but strings are actually more like lists in that they can manipulated and have matching semantics.
@@ -59,9 +36,7 @@ strings can also be raw binary data. It's easy to think of strings as names that
 
 **TODO: Are string really collections? Collections of codpoints? Or does that not matter in this context?**
 
-### Collections
-
-#### Lists
+### Lists
 
 Prime supports lists in similar fashion to Prolog. However, lists in Prime
 are not structured as linked lists but rather as binary search trees. This makes
@@ -86,7 +61,7 @@ As well as more varied patterns.
 
     [a' b' m* y' z']
 
-#### Maps
+### Maps
 
 Maps are associative lists. They map a key to a value. Keys are unique and
 typically order is insignificant, although Prime perserves order which can 
@@ -115,7 +90,7 @@ You can treat lists like maps, and the keys will just be the positional index.
 This makes it much easier to work with list and maps since one doesn't have to 
 learn a seprate set of expressions for working with each of them.
 
-#### Trees
+### Trees
 
 <i>NOTE: The syntax for trees is still a work in progress. One question that still
 needs to be considered is the order of branches --how can it be controlled?
@@ -176,9 +151,27 @@ slot can be used.
 
 In queries, if the unnamed slots are used in conjunction with named or numbered slots then the results matching the unnamed slots will not be included. However, if unnamed slots are the only type of slot used then it will return ordered results (a list) for each.
 
-## Facts
+## Expressions
 
-Facts are bases of ... language. They can be as simple as stating something exists, e.g.
+Prime programs are written as a set of simple and complex *expressions*. We use
+the term expression because it is left to the programmer to decide how the logic
+of program will be expressed in words and symbols. 
+
+Expressions are made up of terms, where terms are either names, numbers, data strings or a collection thereof. All terms are separated from one another by white spaces.
+
+### Facts
+
+Facts are bases of ... language. 
+
+An expression that ends in a period is taken as a fact. The period must be
+followed by a space or a newline in order for Prime to recognize it. For instance,
+
+    Center weight is 1.9 lbs.
+
+In this expression the period between the `1` and the `9` does not signify
+the terminus of a fact. But the period after `lbs` does.
+
+Facts can be as simple as stating something exists, e.g.
 
     tiger.
 
@@ -200,7 +193,12 @@ It really does not matter what the fact is. All that matters is that the
 programmer use a set of consistent expressions to represent their mental
 model which can be inter-related via logical compositions.
 
-## Queries
+### Queries
+
+An expression that ends in a question mark is a query.
+
+    Center weight is 1.9 lbs?
+    -> true.
 
 Queries are used to ask the knowledge base for information based on the
 facts it contains. Queries end in a question mark.
