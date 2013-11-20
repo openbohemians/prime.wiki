@@ -6,7 +6,17 @@ Prime has very flexible syntax. The Prime programmer more or less simply describ
 logic of a program as he or she might in natural language. This is in contrast to Prolog,
 which uses a strict predicate logic with a mathematical function-like syntax.
 
-Prime programs are made up of *facts* and *queries* which are composed of names, numbers
+## Expressions
+
+Prime programs are written as a set of simple and complex *expressions*. We use
+the term expression because it is left to the programmer to decide how the logic
+of program will be expressed in words and symbols. 
+
+Expressions are made up of terms, where terms are either names, numbers, data strings or a collection thereof. All terms are separated from one another by white spaces.
+
+Prime programs are composed of *expressions*. 
+
+The expressions comprise *facts* and *queries* which in turn are composed of names, numbers
 and data strings (raw or encoded), and collections thereof. Names and numbers tend to make
 up the bulk of a Prime program's logic, whereas data is used primarily for I/O. Facts and
 queries have no particular structure that must be followed. They can be expressed in plain
@@ -14,6 +24,60 @@ language, or they can be very abstract --even pictorial. Because of this high de
 expressiveness, they are called *expressions*.
 
 Expressions are made up of terms, where terms are either names, numbers, data strings or a collection thereof, or variables that can stand-in for any of these. All terms are separated from one another by whitespace.
+
+### Facts
+
+Facts are bases of ... language. 
+
+An expression that ends in a period is taken as a fact. The period must be
+followed by a space or a newline in order for Prime to recognize it. For instance,
+
+    Center weight is 1.9 lbs.
+
+In this expression the period between the `1` and the `9` does not signify
+the terminus of a fact. But the period after `lbs` does.
+
+Facts can be as simple as stating something exists, e.g.
+
+    tiger.
+
+Qualifying something that exits.
+
+    red car.
+
+They might state some expressive truism.
+
+    The world is round.
+
+They can even go so far as to *depict* a concept.
+
+*TODO: Better example.*
+
+    // : /\ ^^
+
+It really does not matter what the fact is. All that matters is that the 
+programmer use a set of consistent expressions to represent their mental
+model which can be inter-related via logical compositions.
+
+### Queries
+
+An expression that ends in a question mark is a query.
+
+    Center weight is 1.9 lbs?
+    -> true.
+
+Queries are used to ask the knowledge base for information based on the facts it contains. Queries end in a question mark.
+
+    _ like Mary?
+    => Tom
+
+Note the query is actually returning a list, as there can be more than one answer. If the variable slot was named,
+
+    who' likes Mary?
+    => who: Tom
+
+Then the query returns a map. Queries of this form a generally used for debugging. Sub-queries are used for coding logic.
+
 
 ## Terms
 
@@ -151,69 +215,6 @@ slot can be used.
 
 In queries, if the unnamed slots are used in conjunction with named or numbered slots then the results matching the unnamed slots will not be included. However, if unnamed slots are the only type of slot used then it will return ordered results (a list) for each.
 
-## Expressions
-
-Prime programs are written as a set of simple and complex *expressions*. We use
-the term expression because it is left to the programmer to decide how the logic
-of program will be expressed in words and symbols. 
-
-Expressions are made up of terms, where terms are either names, numbers, data strings or a collection thereof. All terms are separated from one another by white spaces.
-
-### Facts
-
-Facts are bases of ... language. 
-
-An expression that ends in a period is taken as a fact. The period must be
-followed by a space or a newline in order for Prime to recognize it. For instance,
-
-    Center weight is 1.9 lbs.
-
-In this expression the period between the `1` and the `9` does not signify
-the terminus of a fact. But the period after `lbs` does.
-
-Facts can be as simple as stating something exists, e.g.
-
-    tiger.
-
-Qualifying something that exits.
-
-    red car.
-
-They might state some expressive truism.
-
-    The world is round.
-
-They can even go so far as to *depict* a concept.
-
-*TODO: Better example.*
-
-    // : /\ ^^
-
-It really does not matter what the fact is. All that matters is that the 
-programmer use a set of consistent expressions to represent their mental
-model which can be inter-related via logical compositions.
-
-### Queries
-
-An expression that ends in a question mark is a query.
-
-    Center weight is 1.9 lbs?
-    -> true.
-
-Queries are used to ask the knowledge base for information based on the
-facts it contains. Queries end in a question mark.
-
-    _ like Mary?
-    => Tom
-
-Note the query is actually returning a list, as there can be more than one
-answer. If the variable slot was named,
-
-    _who_ likes Mary?
-    => who: Tom
-
-Then the query returns a map. Queries of this form a generally used for
-debugging. Sub-queries are used for coding logic.
 
 ## Logic
 
