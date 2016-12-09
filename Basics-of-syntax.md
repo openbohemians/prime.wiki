@@ -78,6 +78,13 @@ Note the query is actually returning a list, as there can be more than one answe
 
 Then the query returns a map. Queries of this form a generally used for debugging. Sub-queries are used for coding logic.
 
+### Actions
+
+Actions are similar to queries in that the search the knowledge base for answers, but they differ in that the answers produced invoke actions. Separating actions from facts and queries differs from other logical languages like Prolog, and keeps Prime pure.
+
+    who' likes Mary =>
+      console print who'
+
 
 ## Terms
 
