@@ -1,16 +1,22 @@
 # 1. Introduction
 
-Prime is actually a very simply language. If you have any understanding of Prolog, you are going get Prime almost immediately. If you don't understand Prolog, don't worry, it's not that hard --and just bare with us when we contrast Prime to Prolog.
+Perhaps the most paramount, but too little considered problem of computer programming is the esoteric character of programming language syntax[1]. Programming language are complex, very difficult to comprehend -- even seasoned programmers returning their own code months after originally can find it difficult to understand ...
 
-Prime programs are written as a set of facts, each fact being a simple list of words, or more technically speaking, *atoms*. For instance lets write a very simple fact to which we all would agree.
+Prime is a very simple language.
+
+If you have any understanding of Prolog, you are going get Prime almost immediately. If you don't understand Prolog, don't worry, it's not that hard --and just bare with us when we contrast Prime to Prolog.
+
+Prime programs are written as a set of facts, rules, queries and actions. Each of these is a simple list of words -- technically called *atoms*.
+
+For instance lets use a classic example to write a simple fact to which we all would agree.
 
     Socrates is a man.
 
-That was easy. Does it strike you that is a perfectly acceptable Prime program? Okay, maybe not so useful yet, but lets add a bit more.
+Would you be surprised to learn that is a perfectly acceptable Prime program? Okay, maybe not so useful yet, but lets add a bit more.
 
     x' is mortal : x' is a man.
 
-Now this is a more interesting fact, because it doesn't just specify a static thing but relates two other facts together. It says that, if someone is a man, then they are also mortal. Guess what? We already told our program that Socrates is a man. So given our *rule*, it would not be unreasonable to expect it to infer the mortality of Socrates. Let's ask:
+Now this is a more interesting statement, because it doesn't just specify a static thing but relates two other facts together. It says that, if someone is a man, then they are also mortal. Guess what? We already told our program that Socrates is a man. So given our *rule*, it would not be unreasonable to expect it to infer the mortality of Socrates. Let's ask:
 
     _ is mortal?
     => Socrates
