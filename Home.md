@@ -9,3 +9,17 @@ Welcome to the homepage of the Prime programming language!
 7. [[Advanced]]
 8. [[Implementation]]
 
+# Vs Prolog
+
+```
+euler1(multiple|rest, sum) :-
+  multiple-of-three;
+  multiple-of-five,
+  sum = multiple + euler1(rest).
+```
+
+```
+sum’ = euler1 [multiple’ *rest] :
+  multiple’ % 3 = 0;
+  multiple’ % 5 = 0,
+  sum’ = multiple’ + (euler1 rest’).
